@@ -17,7 +17,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 .top{padding:clamp(20px,3vw,36px) max(4vw,16px) 18px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
 .top h1{font-weight:800;font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0}
-.top p{margin:8px 0 0;max-width:62ch;color:var(--mute)}
+.top p{margin:8px 0 0;color:var(--mute);text-wrap:pretty}
 .top .acts{display:flex;gap:8px;flex-wrap:wrap}
 .btn{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:var(--bg);font-weight:600;cursor:pointer}
 .btn.solid{background:var(--ink);color:var(--bg)}

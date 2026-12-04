@@ -120,3 +120,11 @@ test('Empty Korean fields fall back to the shared label', () => {
   const r = engine.run(input, sets, lists);
   assert.equal(r.KR.data.ingredients, 'shared');
 });
+
+test('KR: 의료시술 연상 표현(주사기 크림 등)을 확인 필요·위험 높음으로 잡는다', () => {
+  const r = engine.run({ claimsKr: '주사기 크림\n촉촉한 보습 크림', ingredientsKr: '정제수' }, [sets[0]], lists).KR;
+  const f = r.findings.find(x => x.id === 'KR-CLM-004');
+  assert.equal(f.status, 'review');
+  assert.equal(f.risk, 'high');
+  assert.deepEqual(f.evidence, ['주사기 크림']);
+});
