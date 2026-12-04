@@ -1,0 +1,38 @@
+{
+  "id": "celimax-noni-energy-ampoule-30ml",
+  "label": "셀리맥스 더 리얼 노니 에너지 앰플 30ml",
+  "sources": [
+    {
+      "label": "국내 상품정보고시 (코스트코)",
+      "url": "https://www.costco.co.kr/p/692591"
+    },
+    {
+      "label": "미국 공식몰",
+      "url": "https://celimax.com/products/celimax-the-real-noni-energy-ampoule-2-size"
+    },
+    {
+      "label": "Ulta 상품 페이지",
+      "url": "https://www.ulta.com/p/real-noni-energy-ampoule-hydrating-glow-serum-pimprod2056288%3Fsku%3D2650376"
+    }
+  ],
+  "input": {
+    "productName": "더 리얼 노니 에너지 앰플",
+    "nameIngredient": "노니열매추출물",
+    "nameIngredientContent": "0.7%",
+    "volumeMl": 30,
+    "productType": "leave_on",
+    "krFunctional": "wrinkle",
+    "krFunctionalApproved": true,
+    "shelfLifeMonths": 30,
+    "paoMonths": 12,
+    "hasNano": false,
+    "ingredients": "Water\nButylene Glycol\nPropanediol\nGlycerin\n1,2-Hexanediol\nMorinda Citrifolia Fruit Extract\nSodium Polyacryloyldimethyl Taurate\nDiethoxyethyl Succinate\nAllantoin\nOctyldodeceth-16\nDipropylene Glycol\nMelia Azadirachta Leaf Extract\nSodium Hyaluronate\nEthylhexylglycerin\nAdenosine\nDisodium EDTA\nPanthenol\nGlyceryl Polymethacrylate\nMelia Azadirachta Flower Extract\nMorinda Citrifolia Seed Oil\nHydrogenated Lecithin\nTheobroma Cacao (Cocoa) Seed Extract\nRosmarinus Officinalis (Rosemary) Leaf Oil\nDextrin\nCetearyl Olivate\nSorbitan Olivate\nSucrose Palmitate\nCitrus Reticulata (Tangerine) Peel Extract\nOlea Europaea (Olive) Fruit Oil\nMacadamia Integrifolia Seed Oil\nVitis Vinifera (Grape) Seed Oil\nSimmondsia Chinensis (Jojoba) Seed Oil\nSoluble Collagen\nTocopherol",
+    "claims": "Clinically-proven soothing, hydrating, anti-aging formula\nMoisture +210.20%, soothing +173.07%\nCalms sensitive and inflamed skin within 2 days\nDermatologist tested - Hypoallergenic\nReduces fine lines and wrinkles with KFDA approved adenosine",
+    "originCountry": "대한민국",
+    "hasCmr": false,
+    "claimsKr": "주름 개선 기능성화장품\n노니진정위크: 민감한 피부 진정",
+    "ingredientsKr": "정제수, 부틸렌글라이콜, 프로판다이올, 글리세린, 1,2-헥산다이올, 노니열매추출물(0.7%), 소듐폴리아크릴로일다이메틸타우레이트, 다이에톡시에틸석시네이트, 알란토인, 옥틸도데세스-16, 다이프로필렌글라이콜, 인도멀구슬나무잎추출물, 소듐하이알루로네이트, 에틸헥실글리세린, 아데노신, 다이소듐이디티에이, 판테놀, 글리세릴폴리메타크릴레이트, 인도멀구슬나무꽃추출물, 노니씨오일(200ppm), 하이드로제네이티드레시틴, 카카오씨추출물, 로즈마리잎오일, 덱스트린, 세테아릴올리베이트, 솔비탄올리베이트, 수크로오스팔미테이트, 만다린껍질추출물, 올리브오일, 퀸즈랜드넛오일, 포도씨오일, 호호바씨오일, 수용성콜라겐, 토코페롤"
+  },
+  "kind": "example",
+  "note": "공개 자료로 구성한 실제 제품 예시. 한국 탭은 국내 공식몰 국문 전성분·문구, 미국 탭은 미국 공식몰 영문 라벨 기준이에요. EU 판매 페이지는 찾지 못해, EU 탭은 '미국 라벨을 EU에 그대로 쓸 경우'의 결과예요."
+}

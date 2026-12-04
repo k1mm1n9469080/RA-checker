@@ -1,0 +1,627 @@
+{
+  "country": "EU",
+  "meta": {
+    "name": "EU",
+    "law": "Regulation (EC) No 1223/2009 (+ 655/2013, 2023/1545, 2024/996)",
+    "verified": "2026-12-04",
+    "version": "eu-2026.12.04e"
+  },
+  "rules": [
+    {
+      "id": "EU-CLS-COS",
+      "category": "classification",
+      "title": "화장품 (1223/2009)",
+      "when": {
+        "always": true
+      },
+      "severity": "info",
+      "message": "EU에는 별도 기능성·OTC 범주가 없어 자외선차단제도 화장품으로 1223/2009를 따릅니다. 대신 자외선차단 성분은 부속서 VI 허용 목록, 효능 표현은 655/2013 공통 기준을 지켜야 합니다.",
+      "fix": "",
+      "refs": [
+        {
+          "label": "Regulation (EC) 1223/2009 통합본 원문 (EUR-Lex)",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R1223-20250501",
+          "type": "원문"
+        }
+      ],
+      "verification": "원문"
+    },
+    {
+      "id": "EU-CLM-001",
+      "category": "claim",
+      "title": "의약품처럼 읽히는 표현",
+      "when": {
+        "claimMatches": [
+          "\\btreat",
+          "\\bcures?\\b",
+          "\\bheal",
+          "inflam",
+          "eczema",
+          "psoria",
+          "dermatitis",
+          "rosacea",
+          "regenerat"
+        ],
+        "scope": "en"
+      },
+      "severity": "review",
+      "message": "제품에 없는 특성이나 기능이 있는 것처럼 표시하면 안 됩니다 (제20조). 질병 치료처럼 읽히는 표현은 화장품의 범위를 넘을 수 있습니다. 단어 기준 자동 탐지라 문맥을 함께 검토해야 합니다.",
+      "fix": "외관 변화 표현으로 바꾸고, 근거 자료를 PIF에 넣으세요.",
+      "refs": [
+        {
+          "label": "Regulation (EC) 1223/2009 통합본 원문 (EUR-Lex)",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R1223-20250501",
+          "type": "원문"
+        }
+      ],
+      "verification": "원문",
+      "risk": "high"
+    },
+    {
+      "id": "EU-CLM-002",
+      "category": "claim",
+      "title": "효능 표시 공통 기준 (Reg. 655/2013)",
+      "when": {
+        "claimMatches": [
+          "clinical",
+          "proven",
+          "dermatologist",
+          "hypoallergenic",
+          "free\\b",
+          "\\d+(\\.\\d+)?\\s*%"
+        ],
+        "scope": "en"
+      },
+      "severity": "review",
+      "message": "효능 표현은 법규 준수, 진실성, 근거, 정직성, 공정성, 정보에 입각한 선택의 6가지 공통 기준(Reg. 655/2013)을 지켜야 합니다. 근거는 검증 가능해야 하고 PIF의 효능 입증 자료와 일치해야 합니다.",
+      "fix": "표현별 근거 시험을 PIF의 효능 입증 자료로 정리하세요.",
+      "refs": [
+        {
+          "label": "Regulation (EU) No 655/2013 원문 (EUR-Lex)",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R0655",
+          "type": "원문"
+        },
+        {
+          "label": "655/2013 부속서 공통 기준 전문 (legislation.gov.uk 게재본)",
+          "url": "https://legislation.gov.uk/eur/2013/655/annex/adopted",
+          "type": "원문"
+        }
+      ],
+      "verification": "원문",
+      "risk": "medium"
+    },
+    {
+      "id": "EU-CLM-003",
+      "category": "claim",
+      "title": "자외선 차단 표현",
+      "when": {
+        "any": [
+          {
+            "claimMatches": [
+              "\\bSPF\\b",
+              "sunscreen",
+              "sun\\s+protection",
+              "\\bUV[AB]?\\b"
+            ],
+            "scope": "en"
+          },
+          {
+            "field": "krFunctional",
+            "op": "eq",
+            "value": "sunscreen"
+          }
+        ]
+      },
+      "severity": "review",
+      "message": "자외선차단 성분은 부속서 VI 허용 목록에 있는 것만 쓸 수 있습니다. 한국에서 허용된 성분이라도 EU 목록에 없을 수 있습니다.",
+      "fix": "자외선차단 성분을 부속서 VI와 대조하세요.",
+      "refs": [
+        {
+          "label": "Regulation (EC) 1223/2009 통합본 원문 (EUR-Lex)",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R1223-20250501",
+          "type": "원문"
+        }
+      ],
+      "verification": "원문",
+      "risk": "medium"
+    },
+    {
+      "id": "EU-ING-001",
+      "category": "ingredient",
+      "title": "향료 알레르기 유발물질 (기존 24종)",
+      "when": {
+        "ingredientIn": "eu_allergens_classic"
+      },
+      "severity": "review",
+      "message": "개별 표시 대상 알레르기 유발물질이 있습니다. 씻어내지 않는 제품은 0.001%, 씻어내는 제품은 0.01%를 넘으면 전성분에 표시합니다.",
+      "fix": "원료사 자료로 완제품 기준 함량을 계산하세요.",
+      "refs": [
+        {
+          "label": "Regulation (EU) 2023/1545 원문 (EUR-Lex)",
+          "url": "https://eur-lex.europa.eu/eli/reg/2023/1545",
+          "type": "원문"
+        },
+        {
+          "label": "EU 집행위원회: Fragrance allergens labelling",
+          "url": "https://single-market-economy.ec.europa.eu/sectors/cosmetics/cosmetic-products-specific-topics/fragrance-allergens-labelling_en",
+          "type": "기관 안내"
+        }
+      ],
+      "verification": "원문",
+      "risk": "medium"
+    },
+    {
+      "id": "EU-ING-002",
+      "category": "ingredient",
+      "title": "향 성분이 들어 있을 수 있는 천연 원료",
+      "when": {
+        "ingredientMatchesList": "aromatic_botanicals"
+      },
+      "severity": "review",
+      "message": "천연 오일·감귤류 원료는 알레르기 유발물질을 함유할 수 있습니다. 2026-07-31 이후 출시 제품은 확대된 목록(80종 이상) 기준으로 표시해야 합니다.",
+      "fix": "원료사에 확대 목록 기준 알레르겐 리포트를 요청하세요.",
+      "refs": [
+        {
+          "label": "EU 집행위원회: Fragrance allergens labelling",
+          "url": "https://single-market-economy.ec.europa.eu/sectors/cosmetics/cosmetic-products-specific-topics/fragrance-allergens-labelling_en",
+          "type": "기관 안내"
+        }
+      ],
+      "verification": "휴리스틱",
+      "risk": "medium"
+    },
+    {
+      "id": "EU-ING-003",
+      "category": "ingredient",
+      "title": "확대된 알레르기 목록 (EU) 2023/1545 전체 대조",
+      "when": {
+        "field": "ingredientCount",
+        "op": "gt",
+        "value": 0
+      },
+      "severity": "todo",
+      "message": "이 도구는 확대 목록 80여 종 전체를 아직 담지 않았습니다. 신규 출시 제품은 2026-07-31부터, 기존 유통 제품은 2028-07-31부터 확대 목록이 적용됩니다.",
+      "fix": "원료사 알레르겐 리포트로 전체를 대조하세요.",
+      "refs": [
+        {
+          "label": "Regulation (EU) 2023/1545 원문 (EUR-Lex)",
+          "url": "https://eur-lex.europa.eu/eli/reg/2023/1545",
+          "type": "원문"
+        },
+        {
+          "label": "EU 집행위원회: Fragrance allergens labelling",
+          "url": "https://single-market-economy.ec.europa.eu/sectors/cosmetics/cosmetic-products-specific-topics/fragrance-allergens-labelling_en",
+          "type": "기관 안내"
+        },
+        {
+          "label": "HPRA: Fragrance allergens",
+          "url": "https://www.hpra.ie/regulation/cosmetics/labelling-and-claims/cosmetic-products-labelling/labelling-of-cosmetic-fragrance-allergens",
+          "type": "기관 안내"
+        }
+      ],
+      "verification": "원문"
+    },
+    {
+      "id": "EU-ING-004",
+      "category": "ingredient",
+      "title": "(EU) 2024/996 신규 제한 성분",
+      "when": {
+        "ingredientIn": "eu_2024_996"
+      },
+      "severity": "review",
+      "message": "2024/996으로 새로 제한된 성분이 있습니다. 함량 한도와 경고 문구를 확인하세요.",
+      "fix": "완제품 함량을 한도와 비교하고, 필요하면 경고 문구를 라벨에 넣으세요.",
+      "passWhen": {
+        "field": "ingredientCount",
+        "op": "gt",
+        "value": 0
+      },
+      "passMessage": "2024/996 신규 제한 성분(레티놀류, 알부틴류, 코직산 등)은 전성분에 없습니다.",
+      "refs": [
+        {
+          "label": "Regulation (EU) 2024/996 원문 (EUR-Lex)",
+          "url": "https://eur-lex.europa.eu/eli/reg/2024/996/oj",
+          "type": "원문"
+        }
+      ],
+      "verification": "원문",
+      "risk": "medium"
+    },
+    {
+      "id": "EU-ING-005",
+      "category": "ingredient",
+      "title": "사용 금지 성분 (일부)",
+      "when": {
+        "ingredientIn": "eu_banned_sample"
+      },
+      "severity": "fail",
+      "message": "EU에서 사용이 금지된 성분이 있습니다. 4-MBC는 2024/996으로, 부틸페닐메틸프로피오날(릴리알)은 2021/1902로 2022-03-01부터 금지됐습니다.",
+      "fix": "처방에서 빼고 대체 성분을 검토하세요.",
+      "refs": [
+        {
+          "label": "Regulation (EU) 2024/996 원문 (EUR-Lex)",
+          "url": "https://eur-lex.europa.eu/eli/reg/2024/996/oj",
+          "type": "원문"
+        },
+        {
+          "label": "AGES (오스트리아 보건식품안전청): 향료 규정 안내",
+          "url": "https://www.ages.at/en/human/cosmetics/cosmetic-information-for-companies/new-fragrance-regulation-in-cosmetics",
+          "type": "기관 안내"
+        }
+      ],
+      "verification": "원문"
+    },
+    {
+      "id": "EU-ING-006",
+      "category": "ingredient",
+      "title": "나노물질",
+      "when": {
+        "any": [
+          {
+            "field": "hasNano",
+            "op": "true"
+          },
+          {
+            "ingredientMatches": [
+              "\\(nano\\)"
+            ]
+          }
+        ]
+      },
+      "severity": "review",
+      "message": "부속서에 없는 나노물질은 출시 6개월 전에 통보하고, 전성분에 '(nano)'를 붙여야 합니다 (제16조, 제19조).",
+      "fix": "원료 규격서로 나노물질 정의(입자 크기, 용해성)에 해당하는지 먼저 확인하세요.",
+      "refs": [
+        {
+          "label": "Regulation (EC) 1223/2009 통합본 원문 (EUR-Lex)",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R1223-20250501",
+          "type": "원문"
+        }
+      ],
+      "verification": "원문"
+    },
+    {
+      "id": "EU-LBL-001",
+      "category": "label",
+      "title": "성분명 표기: Aqua",
+      "when": {
+        "all": [
+          {
+            "ingredientMatches": [
+              "^water"
+            ]
+          },
+          {
+            "not": {
+              "ingredientMatches": [
+                "^aqua"
+              ]
+            }
+          }
+        ]
+      },
+      "severity": "fail",
+      "message": "EU 라벨의 성분명은 EU 공통 성분명(CosIng)을 따르며, 물은 'Aqua'만 허용됩니다. 미국용 'Water' 표기를 그대로 쓸 수 없습니다.",
+      "fix": "'Water'를 'Aqua'로 바꾸고, 나머지 성분명도 CosIng에서 확인하세요.",
+      "passWhen": {
+        "ingredientMatches": [
+          "^aqua"
+        ]
+      },
+      "passMessage": "물이 'Aqua'로 표기돼 있습니다.",
+      "refs": [
+        {
+          "label": "EU CosIng 성분명 용어집",
+          "url": "https://single-market-economy.ec.europa.eu/sectors/cosmetics/cosmetic-ingredient-database/cosing-glossary-ingredients_en",
+          "type": "기관 안내"
+        },
+        {
+          "label": "Harmonizing cosmetics standards (Cosmetics & Toiletries)",
+          "url": "https://www.cosmeticsandtoiletries.com/regulations/spf-sun/article/21834177/harmonizing-cosmetics-standards-iso",
+          "type": "2차 자료"
+        }
+      ],
+      "verification": "기관 안내"
+    },
+    {
+      "id": "EU-LBL-002",
+      "category": "label",
+      "title": "최소 사용기한 날짜 표시",
+      "when": {
+        "field": "shelfLifeMonths",
+        "op": "lte",
+        "value": 30
+      },
+      "severity": "review",
+      "message": "사용기한이 {shelfLifeMonths}개월로 30개월 이하입니다. 이 경우 개봉 후 사용기간(PAO) 기호만으로는 안 되고, 최소 사용기한 날짜를 표시해야 합니다 (제19조 제1항 (c)).",
+      "fix": "모래시계 기호(또는 'best used before the end of')와 날짜를 넣으세요.",
+      "passWhen": {
+        "field": "shelfLifeMonths",
+        "op": "gt",
+        "value": 30
+      },
+      "passMessage": "사용기한이 30개월을 넘어 개봉 후 사용기간(PAO) 기호로 표시할 수 있습니다.",
+      "refs": [
+        {
+          "label": "Regulation (EC) 1223/2009 통합본 원문 (EUR-Lex)",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R1223-20250501",
+          "type": "원문"
+        },
+        {
+          "label": "HPRA: Cosmetic products labelling",
+          "url": "https://www.hpra.ie/regulation/cosmetics/labelling-and-claims/cosmetic-products-labelling",
+          "type": "기관 안내"
+        }
+      ],
+      "verification": "원문"
+    },
+    {
+      "id": "EU-LBL-003",
+      "category": "label",
+      "title": "라벨 필수 항목 (제19조)",
+      "when": {
+        "always": true
+      },
+      "severity": "todo",
+      "message": "책임자(RP) 이름·주소, 수입품의 원산지, 내용량, 사용기한 또는 PAO, 사용 시 주의사항, 제조번호, 기능(외관상 분명하지 않을 때), 전성분.",
+      "fix": "내용량, 사용기한, 주의사항, 기능은 판매국 언어로 써야 합니다.",
+      "refs": [
+        {
+          "label": "Regulation (EC) 1223/2009 통합본 원문 (EUR-Lex)",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R1223-20250501",
+          "type": "원문"
+        },
+        {
+          "label": "HPRA: Cosmetic products labelling",
+          "url": "https://www.hpra.ie/regulation/cosmetics/labelling-and-claims/cosmetic-products-labelling",
+          "type": "기관 안내"
+        }
+      ],
+      "verification": "원문"
+    },
+    {
+      "id": "EU-REG-001",
+      "category": "registration",
+      "title": "역내 책임자(RP) 지정 (제4조)",
+      "when": {
+        "always": true
+      },
+      "severity": "todo",
+      "message": "EU 안에 있는 책임자가 지정된 제품만 출시할 수 있습니다. 서면 위임으로 지정합니다.",
+      "fix": "",
+      "refs": [
+        {
+          "label": "Regulation (EC) 1223/2009 통합본 원문 (EUR-Lex)",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R1223-20250501",
+          "type": "원문"
+        }
+      ],
+      "verification": "원문"
+    },
+    {
+      "id": "EU-REG-002",
+      "category": "registration",
+      "title": "제품정보파일 PIF (제11조)",
+      "when": {
+        "always": true
+      },
+      "severity": "todo",
+      "message": "제품 설명, 안전성 보고서(CPSR), 제조 방법과 GMP 준수 진술, 효능 입증 자료, 동물실험 관련 자료를 담아 라벨에 적힌 RP 주소지에 둡니다. 마지막 배치 출시 후 10년간 보관합니다.",
+      "fix": "",
+      "refs": [
+        {
+          "label": "Regulation (EC) 1223/2009 통합본 원문 (EUR-Lex)",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R1223-20250501",
+          "type": "원문"
+        }
+      ],
+      "verification": "원문"
+    },
+    {
+      "id": "EU-REG-003",
+      "category": "registration",
+      "title": "안전성 보고서 CPSR (부속서 I)",
+      "when": {
+        "always": true
+      },
+      "severity": "todo",
+      "message": "출시 전에 안전성 평가를 마치고 부속서 I에 따라 CPSR을 작성합니다. 평가는 약학·독성학·의학 등 대학 수준 자격을 가진 평가자가 하고, B파트에 서명합니다 (제10조).",
+      "fix": "",
+      "refs": [
+        {
+          "label": "Regulation (EC) 1223/2009 통합본 원문 (EUR-Lex)",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R1223-20250501",
+          "type": "원문"
+        }
+      ],
+      "verification": "원문"
+    },
+    {
+      "id": "EU-REG-005",
+      "category": "registration",
+      "title": "동물실험 금지 (제18조)",
+      "when": {
+        "always": true
+      },
+      "severity": "todo",
+      "message": "동물실험을 거친 완제품이나 원료를 쓴 제품은 판매할 수 없습니다.",
+      "fix": "원료사에서 동물실험 미실시 확인서를 받으세요.",
+      "refs": [
+        {
+          "label": "Regulation (EC) 1223/2009 통합본 원문 (EUR-Lex)",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R1223-20250501",
+          "type": "원문"
+        }
+      ],
+      "verification": "원문"
+    },
+    {
+      "id": "EU-CPNP-000",
+      "title": "CPNP 통보 (제13조): 출시 전에 아래 정보를 제출",
+      "when": {
+        "always": true
+      },
+      "severity": "todo",
+      "message": "책임자(RP)는 출시 전에 CPNP 포털로 아래 (a)~(h) 정보를 통보합니다. 공식몰에서 EU로 직접 배송하는 것도 출시에 해당합니다.",
+      "fix": "",
+      "category": "registration",
+      "refs": [
+        {
+          "label": "Regulation (EC) 1223/2009 통합본 원문 (EUR-Lex)",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R1223-20250501",
+          "type": "원문"
+        }
+      ],
+      "verification": "원문"
+    },
+    {
+      "id": "EU-CPNP-A",
+      "title": "CPNP (a) 제품 카테고리와 제품명",
+      "when": {
+        "always": true
+      },
+      "severity": "todo",
+      "message": "제품 카테고리(예: 피부 관리 제품 > 얼굴용)와 제품명 '{productName}'을 통보합니다. 판매국마다 제품명이 다르면 모두 적습니다.",
+      "fix": "",
+      "category": "registration",
+      "refs": [
+        {
+          "label": "Regulation (EC) 1223/2009 통합본 원문 (EUR-Lex)",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R1223-20250501",
+          "type": "원문"
+        }
+      ],
+      "verification": "원문"
+    },
+    {
+      "id": "EU-CPNP-BE",
+      "title": "CPNP (b)·(e) RP 이름·주소와 연락 담당자",
+      "when": {
+        "always": true
+      },
+      "severity": "todo",
+      "message": "PIF를 열람할 수 있는 RP의 이름·주소와, 연락할 수 있는 담당자(자연인)의 연락처를 통보합니다.",
+      "fix": "",
+      "category": "registration",
+      "refs": [
+        {
+          "label": "Regulation (EC) 1223/2009 통합본 원문 (EUR-Lex)",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R1223-20250501",
+          "type": "원문"
+        }
+      ],
+      "verification": "원문"
+    },
+    {
+      "id": "EU-CPNP-CD",
+      "title": "CPNP (c)·(d) 원산지와 첫 출시 회원국",
+      "when": {
+        "always": true
+      },
+      "severity": "todo",
+      "message": "수입품은 원산지({originCountry})와 처음 출시할 회원국을 통보합니다.",
+      "fix": "",
+      "category": "registration",
+      "refs": [
+        {
+          "label": "Regulation (EC) 1223/2009 통합본 원문 (EUR-Lex)",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R1223-20250501",
+          "type": "원문"
+        }
+      ],
+      "verification": "원문"
+    },
+    {
+      "id": "EU-CPNP-F",
+      "title": "CPNP (f) 나노물질",
+      "when": {
+        "field": "hasNano",
+        "op": "true"
+      },
+      "severity": "review",
+      "message": "나노물질의 식별 정보와 예상 노출 조건을 통보해야 합니다. 부속서에 없는 나노물질이면 출시 6개월 전 별도 통보(제16조)도 필요합니다.",
+      "fix": "원료 규격서로 나노물질 해당 여부와 입자 정보를 확보하세요.",
+      "passWhen": {
+        "not": {
+          "field": "hasNano",
+          "op": "true"
+        }
+      },
+      "passMessage": "나노물질 없음으로 입력돼 있습니다. 원료 규격서로 한 번 더 확인하세요.",
+      "category": "registration",
+      "refs": [
+        {
+          "label": "Regulation (EC) 1223/2009 통합본 원문 (EUR-Lex)",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R1223-20250501",
+          "type": "원문"
+        }
+      ],
+      "verification": "원문"
+    },
+    {
+      "id": "EU-CPNP-G",
+      "title": "CPNP (g) CMR 물질 (1A·1B)",
+      "when": {
+        "field": "hasCmr",
+        "op": "true"
+      },
+      "severity": "review",
+      "message": "발암성·변이원성·생식독성(CMR) 1A·1B 물질은 CAS 또는 EC 번호를 통보해야 합니다. 화장품에 쓸 수 있는 물질인지도 따로 확인해야 합니다.",
+      "fix": "원료사 SDS로 CMR 분류를 확인하세요.",
+      "passWhen": {
+        "not": {
+          "field": "hasCmr",
+          "op": "true"
+        }
+      },
+      "passMessage": "CMR 1A·1B 물질 없음으로 입력돼 있습니다.",
+      "category": "registration",
+      "refs": [
+        {
+          "label": "Regulation (EC) 1223/2009 통합본 원문 (EUR-Lex)",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R1223-20250501",
+          "type": "원문"
+        }
+      ],
+      "verification": "원문"
+    },
+    {
+      "id": "EU-CPNP-H",
+      "title": "CPNP (h) 프레임 포뮬레이션",
+      "when": {
+        "always": true
+      },
+      "severity": "todo",
+      "message": "중독 사고 시 신속한 치료를 위해 처방 유형(프레임 포뮬레이션)을 통보합니다. 정확한 배합비 대신 정해진 범주를 고릅니다.",
+      "fix": "제조사(처방 보유자)에게 처방 범주 확인을 요청하세요.",
+      "category": "registration",
+      "refs": [
+        {
+          "label": "Regulation (EC) 1223/2009 통합본 원문 (EUR-Lex)",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R1223-20250501",
+          "type": "원문"
+        }
+      ],
+      "verification": "원문"
+    },
+    {
+      "id": "EU-CPNP-2",
+      "title": "CPNP 출시 후: 라벨 원본과 포장 사진",
+      "when": {
+        "always": true
+      },
+      "severity": "todo",
+      "message": "출시할 때 라벨 원본과, 읽을 수 있는 경우 포장 사진을 통보합니다 (제13조 제2항).",
+      "fix": "",
+      "category": "registration",
+      "refs": [
+        {
+          "label": "Regulation (EC) 1223/2009 통합본 원문 (EUR-Lex)",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R1223-20250501",
+          "type": "원문"
+        }
+      ],
+      "verification": "원문"
+    }
+  ]
+}

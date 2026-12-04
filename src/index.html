@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-뷰티 RA 체커</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/*INJECT:CSS*/
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div>
+    <h1>K-뷰티 RA 체커</h1>
+    <p>제품 정보와 광고 문구를 넣으면 한국·미국·EU 규정 기준으로 무엇이 괜찮고, 무엇을 고치고, 어떤 서류가 필요한지 근거 조항과 함께 보여줍니다.</p>
+    <p class="note" id="meta">학습용 프로토타입이며 법률 자문이 아닙니다. 입력한 처방 정보와 저장한 제품은 이 브라우저 밖으로 전송되지 않습니다.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="inputs" aria-labelledby="inTitle">
+    <div class="prodbar">
+      <div class="f"><label for="productSelect">제품</label><select id="productSelect"></select></div>
+      <div class="pacts">
+        <button class="btn sm solid" id="newProduct" type="button">새 제품</button>
+        <button class="btn sm" id="saveProduct" type="button">저장</button>
+        <button class="btn sm" id="deleteProduct" type="button">삭제</button>
+      </div>
+      <p class="pstate" id="pstate" role="status"></p>
+      <details class="io">
+        <summary>가져오기·내보내기 (JSON)</summary>
+        <p class="note">제품 하나 또는 여러 개를 JSON으로 옮길 수 있어요. 형식은 '설계·배포' 탭에 있어요.</p>
+        <div class="pacts">
+          <button class="btn sm" id="exportProduct" type="button">현재 제품 JSON 보기·복사</button>
+          <label class="btn sm filebtn">파일에서 가져오기<input type="file" id="importFile" accept=".json,application/json"></label>
+        </div>
+        <textarea id="ioText" spellcheck="false" placeholder='{"label":"제품 이름","input":{...}}'></textarea>
+        <button class="btn sm" id="importText" type="button">붙여넣은 JSON 가져오기</button>
+      </details>
+    </div>
+    <h2 id="inTitle">제품 정보</h2>
+    <p class="src" id="presetSrc"></p>
+    <form id="form" autocomplete="off">
+      <div class="f"><label for="productName">제품명</label><input type="text" id="productName"></div>
+      <div class="row2">
+        <div class="f"><label for="nameIngredient">제품명에 들어간 성분</label><input type="text" id="nameIngredient" placeholder="없으면 비워 두세요"></div>
+        <div class="f"><label for="nameIngredientContent">표시 함량</label><input type="text" id="nameIngredientContent" placeholder="예: 0.7%"></div>
+      </div>
+      <div class="row2">
+        <div class="f"><label for="volumeMl">용량 (mL)</label><input type="number" id="volumeMl" min="0" step="1" inputmode="decimal"></div>
+        <div class="f"><label for="productType">제품 유형</label>
+          <select id="productType"><option value="leave_on">씻어내지 않음</option><option value="rinse_off">씻어냄</option></select></div>
+      </div>
+      <div class="f"><label for="krFunctional">국내 기능성 유형</label>
+        <select id="krFunctional">
+          <option value="none">해당 없음 (일반 화장품)</option>
+          <option value="whitening">미백</option>
+          <option value="wrinkle">주름 개선</option>
+          <option value="sunscreen">자외선 차단</option>
+          <option value="hair_loss">탈모 증상 완화</option>
+          <option value="acne">여드름성 피부 완화</option>
+          <option value="atopy">아토피성 피부 건조함 완화</option>
+          <option value="stretch">튼살 완화</option>
+        </select></div>
+      <label class="chk"><input type="checkbox" id="krFunctionalApproved"> 기능성 심사 또는 보고를 마쳤어요</label>
+      <div class="row2">
+        <div class="f"><label for="shelfLifeMonths">사용기한 (개월)</label><input type="number" id="shelfLifeMonths" min="0" step="1"></div>
+        <div class="f"><label for="paoMonths">개봉 후 사용기간 (개월)</label><input type="number" id="paoMonths" min="0" step="1"></div>
+      </div>
+      <div class="f"><label for="originCountry">원산지 (제조국)</label><input type="text" id="originCountry"></div>
+      <label class="chk"><input type="checkbox" id="hasNano"> 나노 원료를 썼어요</label>
+      <label class="chk"><input type="checkbox" id="hasCmr"> CMR(발암·변이원·생식독성) 1A·1B 물질이 있어요</label>
+      <h3 class="sub">한국 표시사항 <span>한국 탭</span></h3>
+      <div class="f"><label for="ingredientsKr">국문 전성분</label><textarea id="ingredientsKr" spellcheck="false" placeholder="정제수, 글리세린, ..."></textarea><small id="ingCountKr"></small></div>
+      <div class="f"><label for="claimsKr">국내 효능·광고 문구 (한 줄에 하나)</label><textarea id="claimsKr"></textarea>
+        <div class="chips" aria-label="한국 테스트 문구 추가">
+          <button type="button" class="chip" data-target="claimsKr" data-add="기미 삭제 크림">+ 기미 삭제 크림</button>
+          <button type="button" class="chip" data-target="claimsKr" data-add="여드름 치료 효과">+ 여드름 치료 효과</button>
+        </div></div>
+      <h3 class="sub">해외 표시사항 <span>미국·EU 탭</span></h3>
+      <div class="f"><label for="ingredients">영문 전성분 (INCI, 한 줄에 하나 또는 쉼표로)</label><textarea id="ingredients" spellcheck="false"></textarea><small id="ingCount"></small></div>
+      <div class="f"><label for="claims">영문 효능·광고 문구 (한 줄에 하나)</label><textarea id="claims"></textarea>
+        <small>국문 칸이 비어 있으면 한국 탭도 이 자료로 판단해요.</small>
+        <div class="chips" aria-label="테스트 문구 추가">
+          <button type="button" class="chip" data-add="Clears acne overnight">+ Clears acne overnight</button>
+          <button type="button" class="chip" data-add="SPF 50+ daily protection">+ SPF 50+</button>
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <section class="results" aria-live="polite">
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div id="view"></div>
+  </section>
+</main>
+
+<footer class="foot" id="foot"></footer>
+
+<script type="application/json" id="ra-data">/*INJECT:DATA*/</script>
+<script>
+/*INJECT:ENGINE*/
+</script>
+<script>
+/*INJECT:APP*/
+</script>
+</body>
+</html>

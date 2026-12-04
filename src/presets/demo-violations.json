@@ -1,0 +1,24 @@
+{
+  "id": "demo-violations",
+  "label": "테스트용 가상 제품: 위반 사례 모음",
+  "kind": "example",
+  "note": "규칙이 잡아내는지 확인하려고 만든 가상 제품입니다. 실제 제품이 아닙니다.",
+  "sources": [],
+  "input": {
+    "productName": "레티놀 브라이트 크림",
+    "nameIngredient": "레티놀",
+    "nameIngredientContent": "",
+    "volumeMl": 50,
+    "productType": "leave_on",
+    "krFunctional": "none",
+    "krFunctionalApproved": false,
+    "shelfLifeMonths": 36,
+    "paoMonths": 12,
+    "hasNano": true,
+    "hasCmr": false,
+    "originCountry": "대한민국",
+    "ingredients": "Aqua\nGlycerin\nRetinol\nButylphenyl Methylpropional\nLimonene\nLinalool\nCI 77491\nParfum",
+    "claims": "Treats eczema and inflamed skin\nSPF 30 daily protection\nBoosts collagen production",
+    "claimsKr": "기미 삭제 크림\n아토피 피부 치료\n미백 효과 임상 완료 98%"
+  }
+}

@@ -1,0 +1,321 @@
+{
+  "version": "2026-12-04",
+  "kr_allergens": {
+    "title": "한국 착향제 구성 성분 중 알레르기 유발성분 25종 (INCI + 국문명)",
+    "items": [
+      {
+        "name": "Amyl Cinnamal",
+        "aliases": [
+          "아밀신남알"
+        ]
+      },
+      {
+        "name": "Benzyl Alcohol",
+        "aliases": [
+          "벤질알코올"
+        ]
+      },
+      {
+        "name": "Cinnamyl Alcohol",
+        "aliases": [
+          "신나밀알코올"
+        ]
+      },
+      {
+        "name": "Citral",
+        "aliases": [
+          "시트랄"
+        ]
+      },
+      {
+        "name": "Eugenol",
+        "aliases": [
+          "유제놀"
+        ]
+      },
+      {
+        "name": "Hydroxycitronellal",
+        "aliases": [
+          "하이드록시시트로넬알"
+        ]
+      },
+      {
+        "name": "Isoeugenol",
+        "aliases": [
+          "아이소유제놀",
+          "이소유제놀"
+        ]
+      },
+      {
+        "name": "Amylcinnamyl Alcohol",
+        "aliases": [
+          "아밀신나밀알코올"
+        ]
+      },
+      {
+        "name": "Benzyl Salicylate",
+        "aliases": [
+          "벤질살리실레이트"
+        ]
+      },
+      {
+        "name": "Cinnamal",
+        "aliases": [
+          "신남알"
+        ]
+      },
+      {
+        "name": "Coumarin",
+        "aliases": [
+          "쿠마린"
+        ]
+      },
+      {
+        "name": "Geraniol",
+        "aliases": [
+          "제라니올"
+        ]
+      },
+      {
+        "name": "Anise Alcohol",
+        "aliases": [
+          "아니스알코올",
+          "아니스에탄올"
+        ]
+      },
+      {
+        "name": "Benzyl Cinnamate",
+        "aliases": [
+          "벤질신나메이트"
+        ]
+      },
+      {
+        "name": "Farnesol",
+        "aliases": [
+          "파네솔"
+        ]
+      },
+      {
+        "name": "Butylphenyl Methylpropional",
+        "aliases": [
+          "부틸페닐메틸프로피오날",
+          "부틸페닐메칠프로피오날"
+        ]
+      },
+      {
+        "name": "Linalool",
+        "aliases": [
+          "리날룰"
+        ]
+      },
+      {
+        "name": "Benzyl Benzoate",
+        "aliases": [
+          "벤질벤조에이트"
+        ]
+      },
+      {
+        "name": "Citronellol",
+        "aliases": [
+          "시트로넬롤"
+        ]
+      },
+      {
+        "name": "Hexyl Cinnamal",
+        "aliases": [
+          "헥실신남알"
+        ]
+      },
+      {
+        "name": "Limonene",
+        "aliases": [
+          "리모넨"
+        ]
+      },
+      {
+        "name": "Methyl 2-Octynoate",
+        "aliases": [
+          "메틸2-옥티노에이트",
+          "메칠2-옥티노에이트"
+        ]
+      },
+      {
+        "name": "Alpha-Isomethyl Ionone",
+        "aliases": [
+          "알파-아이소메틸아이오논",
+          "알파-이소메칠이오논"
+        ]
+      },
+      {
+        "name": "Evernia Prunastri Extract",
+        "aliases": [
+          "참나무이끼추출물"
+        ]
+      },
+      {
+        "name": "Evernia Furfuracea Extract",
+        "aliases": [
+          "나무이끼추출물"
+        ]
+      }
+    ],
+    "verification": "현행 고시(식약처 고시 제2026-56호, 2026-08-05) 기준. 2026-56호는 샴푸 예외·벤조페논-3 주의사항 개정으로 25종 목록은 바뀌지 않음. 국문명은 식약처 공고와 언론 보도 3건이 일치."
+  },
+  "eu_allergens_classic": {
+    "title": "EU 기존 개별 표시 대상 향료 알레르기 유발물질 24종 (2023/1545 확대 전)",
+    "source": "https://www.ul.com/news/eu-amends-cosmetics-regulation-regarding-fragrance-allergens",
+    "items": [
+      "Amyl Cinnamal",
+      "Benzyl Alcohol",
+      "Cinnamyl Alcohol",
+      "Citral",
+      "Eugenol",
+      "Hydroxycitronellal",
+      "Isoeugenol",
+      "Amylcinnamyl Alcohol",
+      "Benzyl Salicylate",
+      "Cinnamal",
+      "Coumarin",
+      "Geraniol",
+      "Anise Alcohol",
+      "Benzyl Cinnamate",
+      "Farnesol",
+      "Linalool",
+      "Benzyl Benzoate",
+      "Citronellol",
+      "Hexyl Cinnamal",
+      "Limonene",
+      "Methyl 2-Octynoate",
+      "Alpha-Isomethyl Ionone",
+      "Evernia Prunastri Extract",
+      "Evernia Furfuracea Extract"
+    ]
+  },
+  "aromatic_botanicals": {
+    "title": "향 성분이 들어 있을 수 있는 원료 패턴 (휴리스틱)",
+    "patterns": [
+      "parfum",
+      "fragrance",
+      "rosmarinus",
+      "lavandula",
+      "citrus .*(peel|oil|extract)",
+      "mentha",
+      "eucalyptus",
+      "melaleuca",
+      "cymbopogon",
+      "pelargonium",
+      "jasminum",
+      "cananga",
+      "santalum",
+      "rosa .*(oil|flower)",
+      "향료",
+      "로즈마리",
+      "라벤더",
+      "(만다린|오렌지|레몬|베르가못|자몽|유자|라임).{0,4}(껍질|열매|잎|꽃)?.{0,2}(오일|추출물)",
+      "페퍼민트|스피아민트|박하",
+      "유칼립투스",
+      "티트리",
+      "레몬그라스",
+      "제라늄",
+      "자스민",
+      "일랑일랑",
+      "샌달우드|백단",
+      "장미.{0,3}(오일|꽃)"
+    ]
+  },
+  "eu_2024_996": {
+    "title": "EU (EU) 2024/996 신규 제한 성분",
+    "source": "https://eur-lex.europa.eu/eli/reg/2024/996/oj",
+    "items": [
+      {
+        "name": "Retinol",
+        "note": "바디로션 0.05%, 그 외 0.3% (레티놀 당량), 'Contains Vitamin A' 경고 문구"
+      },
+      {
+        "name": "Retinyl Acetate",
+        "note": "바디로션 0.05%, 그 외 0.3% (레티놀 당량), 경고 문구"
+      },
+      {
+        "name": "Retinyl Palmitate",
+        "note": "바디로션 0.05%, 그 외 0.3% (레티놀 당량), 경고 문구"
+      },
+      {
+        "name": "Alpha-Arbutin",
+        "note": "페이스 크림 2%, 바디로션 0.5%"
+      },
+      {
+        "name": "Arbutin",
+        "note": "페이스 크림 7%"
+      },
+      {
+        "name": "Kojic Acid",
+        "note": "얼굴·손 제품 1%"
+      },
+      {
+        "name": "Genistein",
+        "note": "신규 제한 (함량 확인)"
+      },
+      {
+        "name": "Daidzein",
+        "note": "신규 제한 (함량 확인)"
+      },
+      {
+        "name": "Triclosan",
+        "note": "신규 제한 (용도·함량 확인)"
+      },
+      {
+        "name": "Triclocarban",
+        "note": "신규 제한 (용도·함량 확인)"
+      }
+    ]
+  },
+  "eu_banned_sample": {
+    "title": "EU 사용 금지 성분 (일부 예시)",
+    "items": [
+      {
+        "name": "4-Methylbenzylidene Camphor",
+        "note": "(EU) 2024/996로 금지"
+      },
+      {
+        "name": "Butylphenyl Methylpropional",
+        "note": "(EU) 2021/1902로 2022-03-01부터 금지 (한국은 알레르기 유발성분으로 표시 대상)"
+      }
+    ]
+  },
+  "us_prohibited_patterns": {
+    "title": "미국 21 CFR 700 금지·제한 성분 패턴",
+    "source": "https://www.fda.gov/cosmetics/cosmetics-laws-regulations/prohibited-restricted-ingredients-cosmetics",
+    "patterns": [
+      "^bithionol$",
+      "^chloroform$",
+      "^methylene chloride$",
+      "^vinyl chloride$",
+      "^(dibromsalan|tribromsalan|metabromsalan|tetrachlorosalicylanilide)$",
+      "zirconium",
+      "chlorofluoro",
+      "mercur|thimerosal",
+      "^hexachlorophene$"
+    ]
+  },
+  "kr_functional_claims": {
+    "title": "한국 기능성화장품 유형별 대표 표현",
+    "items": {
+      "whitening": "미백|화이트닝|기미|주근깨|브라이트닝",
+      "wrinkle": "주름",
+      "sunscreen": "자외선|SPF|PA\\+",
+      "hair_loss": "탈모",
+      "acne": "여드름",
+      "atopy": "아토피",
+      "stretch": "튼살"
+    },
+    "labels": {
+      "whitening": "미백 기능성",
+      "wrinkle": "주름 개선 기능성",
+      "sunscreen": "자외선 차단 기능성",
+      "hair_loss": "탈모 증상 완화 기능성",
+      "acne": "여드름성 피부 완화 기능성",
+      "atopy": "아토피성 피부 건조함 완화 기능성",
+      "stretch": "튼살 완화 기능성"
+    }
+  }
+}

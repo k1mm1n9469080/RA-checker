@@ -1,0 +1,540 @@
+{
+  "country": "US",
+  "meta": {
+    "name": "미국",
+    "law": "FD&C Act · 21 CFR 700·701 · MoCRA · OTC Monograph M020/M006",
+    "verified": "2026-12-04",
+    "version": "us-2026.12.04e"
+  },
+  "rules": [
+    {
+      "id": "US-CLS-OTC",
+      "category": "classification",
+      "title": "화장품 + OTC 의약품 (경계 제품)",
+      "when": {
+        "any": [
+          {
+            "field": "krFunctional",
+            "op": "in",
+            "value": [
+              "sunscreen",
+              "acne"
+            ]
+          },
+          {
+            "claimMatches": [
+              "\\bSPF\\b",
+              "sunscreen",
+              "sun\\s+protection",
+              "broad\\s+spectrum",
+              "\\bacne"
+            ],
+            "scope": "en"
+          }
+        ]
+      },
+      "severity": "info",
+      "message": "자외선 차단(M020)이나 여드름(M006) 효능을 표방하면 미국에서는 화장품이면서 OTC 의약품입니다. 화장품 요건(MoCRA)과 OTC 의약품 요건을 함께 따라야 합니다.",
+      "fix": "",
+      "refs": [
+        {
+          "label": "FDA: OTC 자외선차단제 규제 Q&A (OTC Monograph M020)",
+          "url": "https://www.fda.gov/drugs/understanding-over-counter-medicines/questions-and-answers-fdas-regulatory-actions-over-counter-sunscreen",
+          "type": "기관 안내"
+        },
+        {
+          "label": "OTC Monograph M006: Topical Acne Drug Products (FDA)",
+          "url": "https://www.accessdata.fda.gov/drugsatfda_docs/omuf/Order/Final%20Administrative%20Order%20OTC000013_M006-Topical%20Acne%20drug%20products%20for%20OTC%20Human%20Use.pdf",
+          "type": "원문"
+        }
+      ],
+      "verification": "원문"
+    },
+    {
+      "id": "US-CLS-COS",
+      "category": "classification",
+      "title": "화장품 (MoCRA 적용)",
+      "when": {
+        "not": {
+          "any": [
+            {
+              "field": "krFunctional",
+              "op": "in",
+              "value": [
+                "sunscreen",
+                "acne"
+              ]
+            },
+            {
+              "claimMatches": [
+                "\\bSPF\\b",
+                "sunscreen",
+                "sun\\s+protection",
+                "broad\\s+spectrum",
+                "\\bacne"
+              ],
+              "scope": "en"
+            }
+          ]
+        }
+      },
+      "severity": "info",
+      "message": "입력한 표현 기준으로는 화장품입니다. 미국에는 기능성화장품 제도가 없어 한국의 주름 개선·미백 인정은 효력이 없고, 주름 '개선'이 피부 구조 변화를 뜻하면 의약품 주장이 될 수 있습니다.",
+      "fix": "",
+      "refs": [
+        {
+          "label": "FDA: Wrinkle Treatments and Anti-aging Products",
+          "url": "https://www.fda.gov/cosmetics/products/wrinkle-treatments-and-other-anti-aging-products",
+          "type": "기관 안내"
+        },
+        {
+          "label": "FDA: Cosmetics & U.S. Law",
+          "url": "https://www.fda.gov/cosmetics/cosmetics-laws-regulations/cosmetics-us-law",
+          "type": "기관 안내"
+        }
+      ],
+      "verification": "기관 안내"
+    },
+    {
+      "id": "US-CLM-001",
+      "category": "claim",
+      "title": "의약품으로 분류될 수 있는 표현",
+      "when": {
+        "claimMatches": [
+          "\\btreat",
+          "\\bcures?\\b",
+          "\\bheal",
+          "inflam",
+          "eczema",
+          "psoria",
+          "dermatitis",
+          "rosacea",
+          "remove[sd]?\\s+wrinkles",
+          "collagen\\s+production",
+          "boosts?\\s+collagen",
+          "regenerat",
+          "cell\\s+(renewal|turnover)",
+          "restores?\\s+hair",
+          "hair\\s+growth",
+          "cellulite"
+        ],
+        "scope": "en"
+      },
+      "severity": "review",
+      "message": "미국은 판매 표현으로 제품의 용도를 판단합니다. 질병의 치료·완화·예방이나 피부 구조·기능에 영향을 준다는 표현은 의약품 주장으로 볼 수 있습니다 (FD&C Act 201(g)). 주름을 '없앤다'거나 콜라겐 생성을 늘린다는 표현은 의약품 또는 의료기기 영역입니다. 단어 기준 자동 탐지라 문맥을 함께 검토해야 합니다.",
+      "fix": "외관 변화 표현으로 바꾸세요. 예: 'calms inflamed skin' → 'visibly calms the look of stressed skin', 'removes wrinkles' → 'makes fine lines look less noticeable by moisturizing'.",
+      "refs": [
+        {
+          "label": "FDA: Is It a Cosmetic, a Drug, or Both?",
+          "url": "https://www.fda.gov/cosmetics/laws-regulations/it-cosmetic-drug-or-both-or-it-soap",
+          "type": "기관 안내"
+        },
+        {
+          "label": "FDA: Wrinkle Treatments and Anti-aging Products",
+          "url": "https://www.fda.gov/cosmetics/products/wrinkle-treatments-and-other-anti-aging-products",
+          "type": "기관 안내"
+        }
+      ],
+      "verification": "기관 안내",
+      "risk": "high"
+    },
+    {
+      "id": "US-CLM-002",
+      "category": "claim",
+      "title": "자외선 차단 표현: OTC 의약품 요건",
+      "when": {
+        "any": [
+          {
+            "claimMatches": [
+              "\\bSPF\\b",
+              "sunscreen",
+              "sun\\s+protection",
+              "\\bUV[AB]?\\b",
+              "broad\\s+spectrum"
+            ],
+            "scope": "en"
+          },
+          {
+            "field": "krFunctional",
+            "op": "eq",
+            "value": "sunscreen"
+          }
+        ]
+      },
+      "severity": "review",
+      "message": "자외선 차단을 주장하면 미국에서는 화장품이면서 OTC 의약품입니다. 현행 기준은 OTC Monograph M020이며(1999년 21 CFR 352는 시행되지 않고 이 명령에 흡수), 허용 성분·Drug Facts 라벨·시험 요건을 따라야 합니다.",
+      "fix": "M020 허용 활성 성분과 함량, Drug Facts 라벨, SPF·광범위 차단 시험을 확인하세요. 2026-06-10 개정으로 bemotrizinol(최대 6%)이 추가됐습니다.",
+      "refs": [
+        {
+          "label": "FDA: OTC 자외선차단제 규제 Q&A (OTC Monograph M020)",
+          "url": "https://www.fda.gov/drugs/understanding-over-counter-medicines/questions-and-answers-fdas-regulatory-actions-over-counter-sunscreen",
+          "type": "기관 안내"
+        },
+        {
+          "label": "M020 개정 최종 명령 (Federal Register, 2026-06-10)",
+          "url": "https://www.federalregister.gov/documents/2026/06/10/2026-11578/amending-over-the-counter-monograph-m020-sunscreen-drug-products-for-over-the-counter-human-use-and",
+          "type": "원문"
+        }
+      ],
+      "verification": "원문",
+      "risk": "high"
+    },
+    {
+      "id": "US-CLM-003",
+      "category": "claim",
+      "title": "여드름 관련 표현",
+      "when": {
+        "claimMatches": [
+          "\\bacne"
+        ],
+        "scope": "en"
+      },
+      "severity": "review",
+      "message": "미국에서 여드름 치료 제품은 OTC Monograph M006(벤조일퍼옥사이드, 살리실산 등)을 따르는 OTC 의약품입니다. '여드름성 피부에도 사용 가능' 수준을 넘는지 확인하세요.",
+      "fix": "'for acne-prone skin' 같은 피부 타입 안내에 그치고 'treats/clears acne' 같은 효능은 쓰지 마세요.",
+      "refs": [
+        {
+          "label": "OTC Monograph M006: Topical Acne Drug Products (FDA)",
+          "url": "https://www.accessdata.fda.gov/drugsatfda_docs/omuf/Order/Final%20Administrative%20Order%20OTC000013_M006-Topical%20Acne%20drug%20products%20for%20OTC%20Human%20Use.pdf",
+          "type": "원문"
+        }
+      ],
+      "verification": "원문",
+      "risk": "medium"
+    },
+    {
+      "id": "US-CLM-004",
+      "category": "claim",
+      "title": "한국 인증을 근거로 한 표현",
+      "when": {
+        "claimMatches": [
+          "KFDA",
+          "MFDS",
+          "Korea\\w*\\s+FDA"
+        ],
+        "scope": "en"
+      },
+      "severity": "review",
+      "message": "한국 식약처의 기능성 인정은 미국에서 효력이 없습니다. FDA 승인처럼 읽히지 않는지 검토가 필요합니다.",
+      "fix": "인증 대신 외관 효과 표현으로 바꾸세요. 예: 'with adenosine to help reduce the appearance of fine lines'.",
+      "refs": [
+        {
+          "label": "FDA: Cosmetics & U.S. Law",
+          "url": "https://www.fda.gov/cosmetics/cosmetics-laws-regulations/cosmetics-us-law",
+          "type": "기관 안내"
+        }
+      ],
+      "verification": "기관 안내",
+      "risk": "medium"
+    },
+    {
+      "id": "US-CLM-005",
+      "category": "claim",
+      "title": "근거 자료가 필요한 표현",
+      "when": {
+        "claimMatches": [
+          "clinical",
+          "proven",
+          "dermatologist",
+          "hypoallergenic",
+          "\\d+(\\.\\d+)?\\s*%"
+        ],
+        "scope": "en"
+      },
+      "severity": "review",
+      "message": "'Clinically proven', 'Dermatologist tested', 수치(%) 같은 표현은 근거 자료가 있어야 합니다. MoCRA에는 효능 표현의 실증 조항이 없습니다(MoCRA의 실증은 '안전성' 실증). 미국에서 표현의 근거는 두 갈래입니다: 라벨이 허위·오인이면 FD&C Act 602(a)에 따라 misbranded가 되고, 광고는 FTC가 '유능하고 신뢰할 만한 과학적 근거'를 요구합니다. 단어 기준 자동 탐지라 문맥을 함께 검토해야 합니다.",
+      "fix": "시험 설계(대상자 수, 기간, 측정 방법)와 결과가 문구를 그대로 뒷받침하는지 확인하고 자료를 보관하세요. 'Hypoallergenic'은 FDA가 정한 기준이 없는 표현입니다.",
+      "refs": [
+        {
+          "label": "FDA: Cosmetics & U.S. Law (허위·오인 표시 = misbranded)",
+          "url": "https://www.fda.gov/cosmetics/cosmetics-laws-regulations/cosmetics-us-law",
+          "type": "기관 안내"
+        },
+        {
+          "label": "FTC Health Products Compliance Guidance (2022)",
+          "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/Health-Products-Compliance-Guidance.pdf",
+          "type": "기관 안내"
+        }
+      ],
+      "verification": "기관 안내",
+      "risk": "medium"
+    },
+    {
+      "id": "US-ING-001",
+      "category": "ingredient",
+      "title": "21 CFR 700 금지·제한 성분",
+      "when": {
+        "ingredientMatchesList": "us_prohibited_patterns"
+      },
+      "severity": "fail",
+      "message": "21 CFR 700이 화장품에 금지하거나 제한하는 성분이 있습니다 (bithionol, 수은 화합물, 할로겐화 살리실아닐리드, 클로로포름, 염화메틸렌, 에어로졸의 지르코늄·염화비닐 등).",
+      "fix": "해당 성분의 21 CFR 조항을 확인하고, 금지 성분이면 처방에서 빼세요.",
+      "passWhen": {
+        "field": "ingredientCount",
+        "op": "gt",
+        "value": 0
+      },
+      "passMessage": "21 CFR 700에 있는 금지·제한 성분은 전성분에 없습니다.",
+      "refs": [
+        {
+          "label": "21 CFR 700 Subpart B 원문 (eCFR)",
+          "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-G/part-700/subpart-B",
+          "type": "원문"
+        },
+        {
+          "label": "FDA: Prohibited & Restricted Ingredients",
+          "url": "https://www.fda.gov/cosmetics/cosmetics-laws-regulations/prohibited-restricted-ingredients-cosmetics",
+          "type": "기관 안내"
+        }
+      ],
+      "verification": "원문"
+    },
+    {
+      "id": "US-ING-002",
+      "category": "ingredient",
+      "title": "색소",
+      "when": {
+        "ingredientMatches": [
+          "^CI\\s?\\d{5}",
+          "FD&C",
+          "\\bD&C\\b",
+          "iron oxides",
+          "titanium dioxide",
+          "\\bmica\\b",
+          "carmine"
+        ]
+      },
+      "severity": "review",
+      "message": "미국에서 색소는 FDA가 해당 용도로 승인한 것만 쓸 수 있고, 일부는 FDA 배치 인증을 받아야 합니다.",
+      "fix": "색소마다 승인 용도와 인증 필요 여부를 확인하세요.",
+      "refs": [
+        {
+          "label": "FDA: Prohibited & Restricted Ingredients",
+          "url": "https://www.fda.gov/cosmetics/cosmetics-laws-regulations/prohibited-restricted-ingredients-cosmetics",
+          "type": "기관 안내"
+        }
+      ],
+      "verification": "기관 안내"
+    },
+    {
+      "id": "US-LBL-001",
+      "category": "label",
+      "title": "성분명 표기: Water / Aqua",
+      "when": {
+        "all": [
+          {
+            "ingredientMatches": [
+              "^aqua$"
+            ]
+          },
+          {
+            "not": {
+              "ingredientMatches": [
+                "^water"
+              ]
+            }
+          }
+        ]
+      },
+      "severity": "fail",
+      "message": "미국은 일반 명칭(Water)을 요구하고 'Aqua'만 쓴 표기는 인정하지 않습니다. 'Water (Aqua)'처럼 괄호로 함께 쓰는 것은 허용됩니다.",
+      "fix": "'Aqua'를 'Water' 또는 'Water (Aqua)'로 바꾸세요.",
+      "passWhen": {
+        "ingredientMatches": [
+          "^water"
+        ]
+      },
+      "passMessage": "물이 'Water'로 표기돼 있습니다.",
+      "refs": [
+        {
+          "label": "FDA: Cosmetic Ingredient Names",
+          "url": "https://www.fda.gov/cosmetics/labeling/ingredient-names",
+          "type": "기관 안내"
+        },
+        {
+          "label": "21 CFR 701 원문 (eCFR)",
+          "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-G/part-701",
+          "type": "원문"
+        }
+      ],
+      "verification": "원문"
+    },
+    {
+      "id": "US-LBL-002",
+      "category": "label",
+      "title": "내용량 표시 단위",
+      "when": {
+        "field": "volumeMl",
+        "op": "notEmpty"
+      },
+      "severity": "todo",
+      "message": "{volumeMl} mL는 약 {netFlOz} fl oz입니다. 내용량은 주표시면 아래쪽 30% 영역에 미국 단위로 쓰고, 미터법(mL)은 함께 쓸 수 있습니다 (21 CFR 701.13).",
+      "fix": "주표시면 아래쪽에 'Net {netFlOz} fl oz ({volumeMl} mL)' 형태로 표시하세요.",
+      "refs": [
+        {
+          "label": "21 CFR 701 원문 (eCFR)",
+          "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-G/part-701",
+          "type": "원문"
+        }
+      ],
+      "verification": "원문"
+    },
+    {
+      "id": "US-LBL-003",
+      "category": "label",
+      "title": "주표시면 제품 정체 표시",
+      "when": {
+        "always": true
+      },
+      "severity": "todo",
+      "message": "주표시면에 제품이 무엇인지 알려주는 문구를 주요 표시로 굵게 넣습니다. 일반 명칭, 설명적 명칭, 또는 용도를 보여주는 그림이 가능합니다 (21 CFR 701.11).",
+      "fix": "예: 'Hydrating Face Serum'.",
+      "refs": [
+        {
+          "label": "21 CFR 701 원문 (eCFR)",
+          "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-G/part-701",
+          "type": "원문"
+        }
+      ],
+      "verification": "원문"
+    },
+    {
+      "id": "US-LBL-004",
+      "category": "label",
+      "title": "제조·포장·유통업자 이름과 주소",
+      "when": {
+        "always": true
+      },
+      "severity": "todo",
+      "message": "라벨에 제조·포장·유통업자의 이름과 사업장 주소(도로명, 도시, 주, 우편번호)를 넣습니다. 제조사가 아니면 'Manufactured for' 또는 'Distributed by'를 붙입니다 (21 CFR 701.12).",
+      "fix": "",
+      "refs": [
+        {
+          "label": "21 CFR 701 원문 (eCFR)",
+          "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-G/part-701",
+          "type": "원문"
+        }
+      ],
+      "verification": "원문"
+    },
+    {
+      "id": "US-LBL-005",
+      "category": "label",
+      "title": "이상사례 접수 연락처 표시 (MoCRA)",
+      "when": {
+        "always": true
+      },
+      "severity": "todo",
+      "message": "2024-12-29부터 미국에서 파는 모든 화장품 라벨에는 소비자가 부작용(이상사례)을 알릴 수 있는 미국 내 주소, 미국 내 전화번호, 또는 웹사이트·이메일 같은 전자 연락처가 있어야 합니다 (FD&C Act 609(a), 21 U.S.C. 364e). 받은 신고 중 중대한 이상사례는 15영업일 안에 FDA에 보고해야 합니다.",
+      "fix": "라벨에 'To report adverse events, contact: ...' 형태로 미국 내 연락처 또는 웹사이트를 넣으세요.",
+      "refs": [
+        {
+          "label": "21 U.S.C. 364e (FD&C Act 609(a)) 원문 (govinfo)",
+          "url": "https://www.govinfo.gov/link/uscode/21/364e?link-type=html",
+          "type": "원문"
+        }
+      ],
+      "verification": "원문"
+    },
+    {
+      "id": "US-REG-001",
+      "category": "registration",
+      "title": "시설 등록 (MoCRA)",
+      "when": {
+        "always": true
+      },
+      "severity": "todo",
+      "message": "제조 시설을 FDA에 등록하고 2년마다 갱신합니다. 해외 시설은 미국 대리인(US agent)이 필요합니다.",
+      "fix": "",
+      "refs": [
+        {
+          "label": "FDA: MoCRA",
+          "url": "https://www.fda.gov/cosmetics/cosmetics-laws-regulations/modernization-cosmetics-regulation-act-2022",
+          "type": "기관 안내"
+        }
+      ],
+      "verification": "기관 안내"
+    },
+    {
+      "id": "US-REG-002",
+      "category": "registration",
+      "title": "제품 리스팅 (MoCRA)",
+      "when": {
+        "always": true
+      },
+      "severity": "todo",
+      "message": "책임자는 제품마다 성분 정보를 포함해 FDA에 리스팅하고 매년 업데이트합니다. 처방이 바뀌면 리스팅도 바꿔야 합니다.",
+      "fix": "",
+      "refs": [
+        {
+          "label": "FDA: MoCRA",
+          "url": "https://www.fda.gov/cosmetics/cosmetics-laws-regulations/modernization-cosmetics-regulation-act-2022",
+          "type": "기관 안내"
+        }
+      ],
+      "verification": "기관 안내"
+    },
+    {
+      "id": "US-REG-003",
+      "category": "registration",
+      "title": "안전성 입증 기록 (MoCRA)",
+      "when": {
+        "always": true
+      },
+      "severity": "todo",
+      "message": "책임자는 제품의 안전성을 입증하는 기록을 확보하고 보관해야 합니다. 특정 시험을 지정하지는 않습니다.",
+      "fix": "",
+      "refs": [
+        {
+          "label": "FDA: MoCRA",
+          "url": "https://www.fda.gov/cosmetics/cosmetics-laws-regulations/modernization-cosmetics-regulation-act-2022",
+          "type": "기관 안내"
+        }
+      ],
+      "verification": "기관 안내"
+    },
+    {
+      "id": "US-REG-004",
+      "category": "registration",
+      "title": "중대 이상사례 보고 (MoCRA)",
+      "when": {
+        "always": true
+      },
+      "severity": "todo",
+      "message": "미국 내 중대 이상사례는 접수 후 15영업일 안에 라벨 사본과 함께 FDA에 보고합니다.",
+      "fix": "",
+      "refs": [
+        {
+          "label": "FDA: MoCRA",
+          "url": "https://www.fda.gov/cosmetics/cosmetics-laws-regulations/modernization-cosmetics-regulation-act-2022",
+          "type": "기관 안내"
+        }
+      ],
+      "verification": "기관 안내"
+    },
+    {
+      "id": "US-INF-001",
+      "category": "label",
+      "title": "향료 알레르기 표시 규정 (제정 전)",
+      "when": {
+        "ingredientMatchesList": "aromatic_botanicals"
+      },
+      "severity": "info",
+      "message": "MoCRA는 향료 알레르기 표시 규정을 요구하지만 아직 확정되지 않았습니다. 확정되면 향 성분이 든 원료가 영향을 받을 수 있습니다.",
+      "fix": "EU용으로 받은 알레르겐 자료를 미국 대응에도 쓸 수 있게 보관하세요.",
+      "refs": [
+        {
+          "label": "FDA: MoCRA",
+          "url": "https://www.fda.gov/cosmetics/cosmetics-laws-regulations/modernization-cosmetics-regulation-act-2022",
+          "type": "기관 안내"
+        },
+        {
+          "label": "MoCRA 2026 업데이트 (Ecomundo)",
+          "url": "https://ecomundo.eu/en/blog/mocra-update-2026",
+          "type": "2차 자료"
+        }
+      ],
+      "verification": "기관 안내"
+    }
+  ]
+}
