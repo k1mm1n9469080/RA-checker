@@ -136,9 +136,8 @@
   }
   function renderTabs(res) {
     const cur = currentTab();
-    $('tabs').innerHTML = TABS.map(t => {
-      let sub = '규칙 구조와 배포 계획';
-      if (t.country) { const s = res[t.country].summary; sub = `수정 ${s.fail} · 확인 ${s.review} · 준비 ${s.todo}`; }
+    $('tabs').innerHTML = TABS.filter(t => t.country).map(t => {
+      const s = res[t.country].summary; const sub = `수정 ${s.fail} · 확인 ${s.review} · 준비 ${s.todo}`;
       return `<button class="tab" role="tab" type="button" data-tab="${t.id}" aria-selected="${t.id === cur}"><b>${esc(t.name)}</b><span>${sub}</span></button>`;
     }).join('');
   }
@@ -206,6 +205,7 @@
     const rows = SETS.map(s => `<tr><td data-l="국가">${esc(s.meta.name)}</td><td data-l="규칙">${s.rules.length}</td>${VER.map(v => `<td data-l="${v}">${vcount(s, v)}</td>`).join('')}<td data-l="버전">${esc(s.meta.version)}</td></tr>`).join('');
     const sample = JSON.stringify({ schema: SCHEMA, label: '제품 이름', input: Object.fromEntries(FIELDS.map(f => [f, BOOL.has(f) ? false : (EMPTY[f] ?? '')])) }, null, 2);
     return `<div class="design">
+      <a class="back" href="#kr">← 점검 결과로 돌아가기</a>
       <h2>규칙은 데이터, 제품도 데이터, 판정은 엔진</h2>
       <p>규칙 ${total}개가 모두 출처 링크와 검증 수준을 가지고 있습니다. 도구가 판단할 수 없는 부분은 '적합'이 아니라 '확인 필요'나 '준비 필요'로 표시합니다.</p>
       <div class="flow"><div><i></i><b>제품 데이터</b><span>예시 + 내 제품<br>JSON 가져오기·내보내기</span></div><div><i></i><b>규칙 데이터</b><span>국가별 JSON<br>조건·근거·검증 수준</span></div><div><i></i><b>판정 엔진</b><span>engine.js<br>DOM 없는 순수 함수</span></div><div><i></i><b>결과</b><span>국가 탭·근거 조항<br>브라우저에서 실행</span></div></div>
@@ -218,7 +218,7 @@
       </tbody></table></div>
       <p class="note">미국 자외선차단제의 근거는 1999년 21 CFR 352가 아니라 CARES Act(2020)로 효력이 생긴 OTC Monograph M020입니다. '안티에이징'은 OTC 범주가 아니며, 피부 구조를 바꾼다는 표현이면 의약품(또는 의료기기) 주장이 됩니다. REACH·미세플라스틱 규칙은 아직 넣지 않았습니다.</p>
       <h3>근거 확인 수준</h3>
-      <p>원문: 법령·규정 원문을 직접 확인 · 기관 안내: 규제기관 공식 안내 페이지 · 2차 자료: 언론·업계 자료 (원문 대조 예정) · 휴리스틱: 성분명 패턴으로 추정해 '확인 필요'만 띄우는 규칙</p>
+      <p>원문: 법령·규정 원문을 직접 확인 · 기관 안내: 규제기관 공식 안내 페이지 · 휴리스틱: 성분명 패턴으로 추정해 '확인 필요'만 띄우는 규칙</p>
       <div class="scroll"><table class="stack"><thead><tr><th>국가</th><th>규칙</th>${VER.map(v => `<th>${v}</th>`).join('')}<th>버전</th></tr></thead><tbody>${rows}</tbody></table></div>
       <h3>제품 데이터 구조</h3>
       <p>예시 제품은 소스의 <code>src/presets/*.json</code> 파일입니다. 파일을 하나 추가하면 다음 빌드부터 예시 목록과 회귀 테스트에 함께 들어갑니다. 화면에서 만든 '내 제품'은 같은 형식으로 이 브라우저에 저장되고, JSON으로 옮길 수 있습니다.</p>
@@ -234,7 +234,7 @@
       <h3>배포 로드맵</h3>
       <div class="scroll"><table class="stack"><thead><tr><th>단계</th><th>범위</th><th>구성</th></tr></thead><tbody>
         <tr><td data-l="단계">1. 프로토타입 (현재)</td><td data-l="범위">한국·미국·EU, 규칙 ${total}개, 제품 여러 개</td><td data-l="구성">정적 웹페이지 하나. GitHub Pages나 Vercel에 그대로 배포. 제품 저장은 이 브라우저에만</td></tr>
-        <tr><td data-l="단계">2. 사내 도구</td><td data-l="범위">중국·일본·ASEAN 추가, 성분 함량 입력, 금지·제한 원료 전체 목록, 2차 자료 규칙 원문 대조</td><td data-l="구성">규칙 API와 관리자 편집 화면, 로그인, 제품 DB(암호화), PDF 보고서, 규제 트래커와 연동한 규칙 변경 알림</td></tr>
+        <tr><td data-l="단계">2. 사내 도구</td><td data-l="범위">중국·일본·ASEAN 추가, 성분 함량 입력, 금지·제한 원료 전체 목록 원문 대조</td><td data-l="구성">규칙 API와 관리자 편집 화면, 로그인, 제품 DB(암호화), PDF 보고서, 규제 트래커와 연동한 규칙 변경 알림</td></tr>
         <tr><td data-l="단계">3. 서비스</td><td data-l="범위">브랜드·제조사·에이전시용</td><td data-l="구성">팀 단위 권한, 검토 이력(감사 추적), AI가 수정 문구를 제안하고 담당자가 확정하는 흐름, 다국어</td></tr>
       </tbody></table></div>
       <h3>지금 담지 않은 것</h3>

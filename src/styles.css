@@ -159,3 +159,6 @@ code{overflow-wrap:anywhere}
 .sub{margin:18px 0 6px;font-size:15px;display:flex;align-items:baseline;gap:8px;border-top:1px solid var(--line);padding-top:14px}
 .sub span{font-size:12px;font-weight:600;color:var(--mute)}
 .datanote{margin:2px 0 0;font-size:13px;color:var(--mute)}
+
+.designlink{display:inline-flex;align-items:center;min-height:32px;color:var(--ink);font-size:13px;font-weight:600;vertical-align:middle;margin-left:10px;text-decoration:none}
+.design .back{display:inline-block;margin-bottom:12px;font-size:14px;font-weight:600;text-decoration:none;color:var(--todo)}
