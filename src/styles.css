@@ -162,3 +162,5 @@ code{overflow-wrap:anywhere}
 
 .designlink{display:inline-flex;align-items:center;min-height:32px;color:var(--ink);font-size:13px;font-weight:600;vertical-align:middle;margin-left:10px;text-decoration:none}
 .design .back{display:inline-block;margin-bottom:12px;font-size:14px;font-weight:600;text-decoration:none;color:var(--todo)}
+.disclaimer{margin:0 0 16px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-size:13px;line-height:1.6;color:var(--mute)}
+.disclaimer b{color:var(--ink);margin-right:6px}

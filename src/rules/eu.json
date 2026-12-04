@@ -4,7 +4,7 @@
     "name": "EU",
     "law": "Regulation (EC) No 1223/2009 (+ 655/2013, 2023/1545, 2024/996)",
     "verified": "2026-12-04",
-    "version": "eu-2026.12.04e"
+    "version": "eu-2026.12.04f"
   },
   "rules": [
     {
@@ -301,8 +301,8 @@
         ]
       },
       "severity": "fail",
-      "message": "EU 라벨의 성분명은 EU 공통 성분명(CosIng)을 따르며, 물은 'Aqua'만 허용됩니다. 미국용 'Water' 표기를 그대로 쓸 수 없습니다.",
-      "fix": "'Water'를 'Aqua'로 바꾸고, 나머지 성분명도 CosIng에서 확인하세요.",
+      "message": "EU 라벨의 성분명은 EU 공통 성분명 용어집(CosIng)의 명칭을 써야 하며(제19조 제6항, 제33조), 물의 공통 성분명은 'Aqua'입니다. 미국용 'Water' 표기를 그대로 쓰면 공통 성분명과 다릅니다.",
+      "fix": "'Water'를 공통 성분명 'Aqua'로 바꾸고, 나머지 성분명도 CosIng에서 확인하세요.",
       "passWhen": {
         "ingredientMatches": [
           "^aqua"
@@ -311,17 +311,17 @@
       "passMessage": "물이 'Aqua'로 표기돼 있습니다.",
       "refs": [
         {
+          "label": "Regulation (EC) 1223/2009 통합본 원문 (EUR-Lex): 제19조·제33조",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02009R1223-20250501",
+          "type": "원문"
+        },
+        {
           "label": "EU CosIng 성분명 용어집",
           "url": "https://single-market-economy.ec.europa.eu/sectors/cosmetics/cosmetic-ingredient-database/cosing-glossary-ingredients_en",
           "type": "기관 안내"
-        },
-        {
-          "label": "Harmonizing cosmetics standards (Cosmetics & Toiletries)",
-          "url": "https://www.cosmeticsandtoiletries.com/regulations/spf-sun/article/21834177/harmonizing-cosmetics-standards-iso",
-          "type": "2차 자료"
         }
       ],
-      "verification": "기관 안내"
+      "verification": "원문"
     },
     {
       "id": "EU-LBL-002",

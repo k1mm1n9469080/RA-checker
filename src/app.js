@@ -271,7 +271,9 @@
     last = RAEngine.run(input, SETS, LISTS);
     renderTabs(last);
     const tab = TABS.find(t => t.id === currentTab());
-    $('view').innerHTML = tab.country ? renderCountry(tab.country) : renderDesign();
+    const prod = findProduct(currentId);
+    const disc = tab.country && prod && prod.disclaimer ? `<div class="disclaimer" role="note"><b>학습용 예시</b> ${esc(prod.disclaimer)}</div>` : '';
+    $('view').innerHTML = tab.country ? disc + renderCountry(tab.country) : renderDesign();
   }
 
   async function copyText(text, btn, okLabel, label) {
@@ -351,7 +353,7 @@
     if (e.target.id === 'copy') copyText(reportText(), e.target, '복사했어요', '검토 결과 복사');
   });
 
-  $('foot').innerHTML = `규칙 버전 ${SETS.map(s => esc(s.meta.version)).join(' · ')} · 빌드 ${esc(DATA.build)} · 학습용 프로토타입이며 법률 자문이 아닙니다. 판정은 공개된 규정 원문과 기관 안내를 바탕으로 하지만, 실제 출시 전에는 원문과 전문가 검토가 필요합니다.`;
+  $('foot').innerHTML = `규칙 버전 ${SETS.map(s => esc(s.meta.version)).join(' · ')} · 빌드 ${esc(DATA.build)} · 학습용 프로토타입이며 법률 자문이 아닙니다. 예시 제품은 공개 자료로 만든 학습용 예시로, 해당 브랜드와 무관하며 제품의 적법성을 판단한 것이 아닙니다. 판정은 공개된 규정 원문과 기관 안내를 바탕으로 하지만, 실제 출시 전에는 원문과 전문가 검토가 필요합니다.`;
 
   selectProduct(findProduct(currentId) ? currentId : EXAMPLES[0].id);
 }
